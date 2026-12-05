@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><title>Death Clock</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#300a0e,#080808 65%);color:#f5f5f5;font-family:Arial,sans-serif;min-height:100vh}.wrap{width:min(720px,92%);margin:auto;padding:30px 0 45px}header{text-align:center;margin-bottom:22px}.tag{color:#ff3945;font-size:11px;letter-spacing:4px;font-weight:bold}h1{font-size:clamp(42px,10vw,70px);margin:10px 0;text-shadow:0 0 22px #ff303855}.sub{color:#aaa;font-size:12px;letter-spacing:2px}.notice{background:#200c0e;border:1px solid #6d282d;border-radius:12px;padding:13px;font-size:12px;line-height:1.6;color:#ffd0d2;margin:20px 0}.card{background:#141414;border:1px solid #333;border-radius:16px;padding:20px;box-shadow:0 12px 40px #0008}h2{font-size:16px;letter-spacing:1px;margin:0 0 17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}label{font-size:11px;color:#bbb;font-weight:bold;letter-spacing:1px}input{width:100%;background:#080808;color:white;border:1px solid #444;border-radius:9px;padding:14px;font-size:16px}input:focus{outline:2px solid #ff3945;border-color:transparent}button{cursor:pointer;border:0;border-radius:9px;padding:15px;font-weight:bold;letter-spacing:1px}.primary{width:100%;margin-top:18px;color:white;background:linear-gradient(90deg,#a90e1b,#ff3945);font-size:14px}.result{display:none;margin-top:20px}.result.show{display:block}.head{text-align:center;border-bottom:1px solid #333;padding-bottom:17px}.head h2{font-size:clamp(25px,6vw,40px);color:#ff3945;margin:9px 0}.muted{color:#aaa;font-size:10px;letter-spacing:2px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}.stat{background:#090909;border:1px solid #303030;border-radius:10px;padding:13px}.stat span{display:block;color:#999;font-size:10px;letter-spacing:1px;margin-bottom:8px}.stat strong{font-size:16px;line-height:1.4;overflow-wrap:anywhere}.timerbox{background:#1c090b;border:1px solid #6d282d;border-radius:13px;padding:17px 10px;text-align:center}.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:13px}.unit{background:#080808;border-radius:8px;padding:12px 2px}.unit b{font-size:clamp(21px,6vw,34px);font-variant-numeric:tabular-nums;display:block}.unit small{color:#aaa;font-size:9px;letter-spacing:1px}.note{color:#aaa;font-size:11px;line-height:1.6;margin:14px 0}.actions{display:flex;gap:10px}.actions button{flex:1;background:#292929;color:white;border:1px solid #444}.error{display:none;color:#ff9ca1;font-size:13px;margin-top:12px}.error.show{display:block}footer{text-align:center;color:#666;font-size:10px;margin-top:22px;letter-spacing:1px}@media(max-width:500px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:16px}.actions{flex-direction:column}}
+</style></head><body><main class="wrap">
+<header><div class="tag">A COUNTDOWN EXPERIENCE</div><h1>DEATH CLOCK</h1><div class="sub">TIME IS A STORY. MAKE YOURS COUNT.</div></header>
+<div class="notice"><b>Entertainment simulation:</b> The date, cause, location and countdown are randomly generated for entertainment only. They are not real predictions or a health or safety forecast.</div>
+<section class="card"><h2>ENTER YOUR DETAILS</h2><div class="grid">
+<div class="field full"><label for="personName">NAME</label><input id="personName" maxlength="60" placeholder="Enter your name"></div>
+<div class="field"><label for="birthDate">DATE OF BIRTH</label><input id="birthDate" type="date"></div>
+<div class="field"><label for="country">COUNTRY</label><input id="country" maxlength="60" placeholder="e.g. India"></div>
+<div class="field full"><label for="state">STATE</label><input id="state" maxlength="60" placeholder="e.g. Telangana"></div></div>
+<button class="primary" id="generateBtn" type="button">GENERATE MY RESULT</button><div class="error" id="errorMsg"></div></section>
+<section class="card result" id="result" aria-live="polite"><div class="head"><div class="muted">RESULT GENERATED FOR</div><h2 id="outName"></h2><div class="muted">ENTERTAINMENT SIMULATION</div></div>
+<div class="stats"><div class="stat"><span>CURRENT AGE</span><strong id="outAge"></strong></div><div class="stat"><span>DEATH DATE</span><strong id="outDate"></strong></div><div class="stat"><span>CAUSE OF DEATH</span><strong id="outCause"></strong></div><div class="stat"><span>EXPECTED LOCATION</span><strong id="outPlace"></strong></div></div>
+<div class="timerbox"><div class="muted" style="color:#ff9da2">REVERSE COUNTDOWN</div><div class="timer"><div class="unit"><b id="days">0</b><small>DAYS</small></div><div class="unit"><b id="hours">00</b><small>HOURS</small></div><div class="unit"><b id="minutes">00</b><small>MINUTES</small></div><div class="unit"><b id="seconds">00</b><small>SECONDS</small></div></div></div>
+<p class="note">This is a fictional entertainment simulation. No real death date, cause, or location can be predicted, and this countdown does not represent anyone's lifespan or future.</p>
+<div class="actions"><button id="anotherBtn">GENERATE AGAIN</button><button id="resetBtn">START OVER</button></div></section>
+<footer>DEATH CLOCK • ENTERTAINMENT EXPERIENCE</footer></main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);let target=0,interval=null;
+const scenarios=[['Natural death',45],['While studying',18],['Accident',6],['Fall-related incident',4],['Drowning',4],['Disaster-related incident',3],['Heart attack',5],['Low or high blood pressure complications',4],['Bike accident',7],['During gym / heavy workout',4]];
+const towns={telangana:['Sangareddy','Kamareddy','Medak','Nizamabad','Karimnagar','Warangal','Khammam','Mahabubnagar','Nalgonda','Adilabad','Siddipet','Jagtial']};
+function chooseCause(){let n=Math.random()*scenarios.reduce((a,b)=>a+b[1],0);for(const s of scenarios){n-=s[1];if(n<0)return s[0]}return scenarios[0][0]}
+function ageAt(d){let n=new Date(),a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a}
+function render(){
+let name=$('personName').value.trim(),dob=$('birthDate').value,country=$('country').value.trim(),state=$('state').value.trim(),err=$('errorMsg');
+err.className='error';err.textContent='';
+if(!name||!dob||!country||!state){err.textContent='Please fill in all four details.';err.className='error show';return}
+let birth=new Date(dob+'T12:00:00');if(isNaN(birth.getTime())||birth.getTime()>=Date.now()){err.textContent='Enter a valid date of birth in the past.';err.className='error show';return}
+let futureDays=365+Math.floor(Math.random()*60*365);target=Date.now()+futureDays*86400000;let dt=new Date(target);
+$('outName').textContent=name;$('outAge').textContent=ageAt(birth)+' years';$('outDate').textContent=dt.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});$('outCause').textContent=chooseCause();
+let locality=state;if(/telangana/i.test(state)&&/india/i.test(country)){let list=towns.telangana;locality=list[Math.floor(Math.random()*list.length)]}
+$('outPlace').textContent=locality+', '+state;$('result').className='card result show';
+if(interval)clearInterval(interval);tick();interval=setInterval(tick,1000);$('result').scrollIntoView({behavior:'smooth',block:'start'})
+}
+function tick(){let x=Math.max(0,target-Date.now()),d=Math.floor(x/86400000);x%=86400000;let h=Math.floor(x/3600000);x%=3600000;let m=Math.floor(x/60000);x%=60000;let s=Math.floor(x/1000);$('days').textContent=d.toLocaleString();$('hours').textContent=String(h).padStart(2,'0');$('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0')}
+$('generateBtn').addEventListener('click',render);$('anotherBtn').addEventListener('click',render);
+$('resetBtn').addEventListener('click',()=>{if(interval)clearInterval(interval);interval=null;target=0;$('result').className='card result';['personName','birthDate','country','state'].forEach(id=>$(id).value='');$('errorMsg').className='error';window.scrollTo({top:0,behavior:'smooth'})});
+let max=new Date();max.setDate(max.getDate()-1);$('birthDate').max=max.toISOString().slice(0,10);
+})();
+</script></body></html>
